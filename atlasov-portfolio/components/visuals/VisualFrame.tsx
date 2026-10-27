@@ -6,7 +6,7 @@ import BonusVisual from "./BonusVisual";
 import CrmVisual from "./CrmVisual";
 import MttVisual from "./MttVisual";
 
-const visuals = { crm: CrmVisual, mtt: MttVisual, bonus: BonusVisual } as const;
+const visuals = { crm: CrmVisual, operator: MttVisual, bonus: BonusVisual } as const;
 
 /** Shows a real screenshot when one is configured, otherwise a labelled illustration. */
 export default function VisualFrame({ project, lang }: { project: Project; lang: Lang }) {

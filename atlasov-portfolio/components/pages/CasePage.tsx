@@ -68,6 +68,10 @@ export default function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
         <p className="mb-4 mt-12 font-mono text-[0.78rem] text-accent">{project.badge[lang]}</p>
         <h1 className="max-w-[22ch] text-[clamp(2.1rem,5vw,3.7rem)] font-medium leading-[1.1] tracking-[-0.025em]">{project.name[lang]}</h1>
         <p className="mt-6 max-w-[40rem] text-[1.2rem] text-muted">{project.purpose[lang]}</p>
+        <p className="mt-6 max-w-[40rem] border-l-2 border-accent pl-4 font-medium">
+          <span className="block font-mono text-[0.72rem] font-normal text-muted">{t.resultLabel}</span>
+          {project.result[lang]}
+        </p>
       </header>
 
       <div className="group/feature pb-14">

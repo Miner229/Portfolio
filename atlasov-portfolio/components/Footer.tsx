@@ -9,7 +9,7 @@ export default function Footer({ lang }: { lang: Lang }) {
   const cv = getCvHref(lang);
   const links = [
     { href: localePath(lang, "/projects"), label: t.nav.projects },
-    { href: localePath(lang, "/", "experience"), label: t.nav.experience },
+    { href: localePath(lang, "/", "services"), label: t.nav.services },
     { href: localePath(lang, "/", "about"), label: t.nav.about },
     { href: localePath(lang, "/", "contact"), label: t.nav.contact },
   ];

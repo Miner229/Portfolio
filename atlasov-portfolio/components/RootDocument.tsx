@@ -1,4 +1,3 @@
-import { getCvHref } from "@/lib/cv";
 import { mono, sans } from "@/lib/fonts";
 import { localePath, type Lang } from "@/data/i18n";
 import { site, telegramHref } from "@/data/site";
@@ -11,7 +10,7 @@ export default function RootDocument({ lang, children }: { lang: Lang; children:
   const t = ui[lang];
   const links = [
     { href: localePath(lang, "/projects"), label: t.nav.projects, match: localePath(lang, "/projects") },
-    { href: localePath(lang, "/", "experience"), label: t.nav.experience },
+    { href: localePath(lang, "/", "services"), label: t.nav.services },
     { href: localePath(lang, "/", "about"), label: t.nav.about },
     { href: localePath(lang, "/", "contact"), label: t.nav.contact },
   ];
@@ -33,7 +32,7 @@ export default function RootDocument({ lang, children }: { lang: Lang; children:
           initials={site.initials}
           homeHref={localePath(lang, "/")}
           links={links}
-          cvHref={getCvHref(lang)}
+          cvHref={null}
           telegram={{ href: telegramHref, label: t.telegramCta }}
           labels={{ menu: t.menu, close: t.close, cv: t.downloadCv, language: t.langLabel, main: t.mainNav }}
         />

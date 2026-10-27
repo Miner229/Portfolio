@@ -7,29 +7,29 @@ export const site = {
   role: l("Senior Full Stack Developer", "Senior Full Stack разработчик"),
   title: l("Alexei Atlasov | Senior Full Stack Developer", "Алексей Атласов | Senior Full Stack разработчик"),
   description: l(
-    "Portfolio of Alexei Atlasov, a full stack developer from Kazakhstan working with C#/.NET, Vue.js, React, Python and Node.js. Customer portals, CRM integrations and internal tools.",
-    "Портфолио Алексея Атласова, full stack разработчика из Казахстана: C#/.NET, Vue.js, React, Python и Node.js. Клиентские порталы, интеграции с CRM и внутренние инструменты.",
+    "Alexei Atlasov, a full stack developer from Kazakhstan. Customer portals, CRM integrations, operator workspaces and internal tools for businesses.",
+    "Алексей Атласов, full stack разработчик из Казахстана. Клиентские порталы, интеграции с CRM, рабочие места операторов и внутренние инструменты для бизнеса.",
   ),
   headline: l(
-    "I build customer portals, CRM integrations and internal tools.",
-    "Я создаю клиентские порталы, интеграции с CRM и внутренние инструменты.",
+    "I build customer portals, operator workspaces and internal tools for businesses.",
+    "Я создаю клиентские порталы, рабочие места операторов и внутренние инструменты для бизнеса.",
   ),
   intro: l(
-    "My work covers APIs, database changes and the interfaces people use every day. I work mainly with C#/.NET, Vue and React, alongside Python and Node.js.",
-    "Я занимаюсь API, изменениями в базах данных и интерфейсами, которыми люди пользуются каждый день. Основной стек: C#/.NET, Vue и React, а также Python и Node.js.",
+    "I take a system from API and database design through the interface, testing and deployment. Recent work: customer accounts, operator workspaces and approval workflows.",
+    "Беру систему от проектирования API и базы данных до интерфейса, тестирования и развёртывания. Недавние работы: личные кабинеты, рабочие места операторов и процессы согласования.",
   ),
   about: l(
     [
-      "I am a full stack developer with commercial experience since 2018. Most of that time has been at Smart Team Service, where I work on enterprise applications for Tricolor and MTT: ASP.NET Core APIs, Microsoft Dynamics CRM/365 and Vue.js interfaces.",
-      "Since 2025 I have also taken on freelance work in Python, React and Node.js, from backend logic and authentication to deployment on a VPS.",
-      "I usually take a feature from API and database design through implementation, testing and release. I review code, estimate tasks and keep technical documentation up to date.",
-      "I am based in Kazakhstan and open to remote roles.",
+      "I am a full stack developer from Kazakhstan, building commercial software since 2018. I take a system from API and database design through implementation and testing to deployment.",
+      "Most of my projects are for businesses that run customer service on CRM and billing systems: customer accounts, operator tools and the integrations between them.",
+      "I also build standalone applications for clients, such as an employee approval system for a UK client and a live scoring system for tournaments.",
+      "I work remotely.",
     ],
     [
-      "Я full stack разработчик с коммерческим опытом с 2018 года. Большую часть этого времени я работаю в Smart Team Service над корпоративными приложениями для Tricolor и MTT: API на ASP.NET Core, Microsoft Dynamics CRM/365 и интерфейсы на Vue.js.",
-      "С 2025 года я также беру фриланс-проекты на Python, React и Node.js: от бэкенд-логики и аутентификации до развёртывания на VPS.",
-      "Обычно я веду фичу от проектирования API и базы данных через реализацию и тестирование до релиза. Провожу code review, оцениваю задачи и поддерживаю техническую документацию.",
-      "Я живу в Казахстане и открыт к удалённой работе.",
+      "Я full stack разработчик из Казахстана, пишу коммерческое ПО с 2018 года. Беру систему от проектирования API и базы данных через реализацию и тестирование до развёртывания.",
+      "Большая часть моих проектов — для бизнеса, где клиентский сервис держится на CRM и биллинге: личные кабинеты, инструменты операторов и интеграции между ними.",
+      "Также делаю отдельные приложения для клиентов: например, систему согласования заявок сотрудников для клиента из Великобритании и систему живого подсчёта очков для турниров.",
+      "Работаю удалённо.",
     ],
   ),
   // Empty values are never rendered. Telegram is the main contact.
@@ -50,8 +50,8 @@ export function contactLinks() {
   ].filter(Boolean) as { key: string; href: string; label: string }[];
 }
 
-/** Plain technology names for the strip under the introduction (all taken from the CV). */
+/** Technology names for the strip under the introduction (all from the CV; obvious ones like SQL or HTML are left out). */
 export const ticker = [
-  "C#", "ASP.NET Core", ".NET 8", "Vue.js", "Nuxt.js", "React", "TypeScript", "Python", "Node.js",
-  "PostgreSQL", "Dynamics 365", "Redis", "gRPC", "SignalR", "Docker", "CI/CD",
+  "Python", "Node.js", "React", "TypeScript", "Vue.js", "Nuxt.js", "PostgreSQL", "ASP.NET Core",
+  "Dynamics 365", "Redis", "Docker", "CI/CD", "gRPC", "SignalR",
 ];

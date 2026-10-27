@@ -36,6 +36,7 @@ export default function ProjectsPage({ lang }: { lang: Lang }) {
                     </Link>
                   </h3>
                   <p className="mt-3 max-w-[34rem] text-muted">{p.purpose[lang]}</p>
+                  <p className="mt-3 max-w-[34rem] font-medium">{p.result[lang]}</p>
                 </div>
                 <div className="flex flex-col items-start gap-5 md:col-span-4">
                   <TechList items={p.stack} label={t.technologies} />

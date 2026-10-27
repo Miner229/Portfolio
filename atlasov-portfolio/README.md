@@ -24,8 +24,8 @@ Fonts (Onest, JetBrains Mono) are fetched from Google Fonts during `npm run buil
 
 | Language | Address examples |
 | --- | --- |
-| English (default) | `/`, `/projects`, `/work/mtt-commix` |
-| Russian | `/ru`, `/ru/projects`, `/ru/work/mtt-commix` |
+| English (default) | `/`, `/projects`, `/work/operator-workspace` |
+| Russian | `/ru`, `/ru/projects`, `/ru/work/operator-workspace` |
 
 The language switch in the header links to the same page in the other language. Each language has its own root layout (`app/(en)` and `app/(ru)/ru`) with thin page files that render shared components, so no cookies or middleware are needed. Pages declare `hreflang` alternates for search engines.
 
@@ -36,10 +36,12 @@ All text lives in `data/`. Every visible string is written once per language wit
 | File | Content |
 | --- | --- |
 | `data/site.ts` | Name, headline, intro, About text, Telegram and other contacts, technology strip |
+| `data/services.ts` | The "What I build" list and the four process steps |
 | `data/ui.ts` | Interface labels: navigation, buttons, section titles, 404 text, footer |
-| `data/projects.ts` | The three case studies and the four additional projects |
-| `data/experience.ts` | Employment history |
-| `data/skills.ts` | Skill groups |
+| `data/projects.ts` | The three case studies (outcome line, highlights, full case study) and the four smaller projects |
+| `data/skills.ts` | Tool groups. Obvious items (SQL, REST API, HTML, CSS, Git) are left out on purpose |
+
+The site is project-first: there is no employment history and no employer or client names anywhere. Each project is described by what the system does. If you want to name a client, add it to the project's `name` in `data/projects.ts`.
 
 The Russian spelling of the name ("Алексей Атласов") is used in the Russian version. Change it in `data/site.ts` (titles), `components/RootDocument.tsx`, `components/Footer.tsx` and `components/pages/HomePage.tsx` if you prefer another spelling.
 
@@ -57,7 +59,7 @@ public/Alexei-Atlasov-CV.pdf       # English
 public/Alexei-Atlasov-CV-ru.pdf    # Russian (the English file is used if this one is missing)
 ```
 
-The Download CV buttons appear automatically when a file exists. Rebuild after adding it. Only add a CV that carries the name Alexei Atlasov.
+The Download CV link appears in the footer automatically when a file exists (the site is aimed at clients, so there is no CV button in the header or introduction). Rebuild after adding it. Only add a CV that carries the name Alexei Atlasov.
 
 ## Screenshots
 

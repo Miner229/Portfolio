@@ -8,10 +8,13 @@ export type Project = {
   kind: "team" | "freelance";
   badge: L;
   purpose: L;
+  /** One line about what the finished system gives its users. */
+  result: L;
+  /** Short list for the home page. */
   highlights: L<string[]>;
   contribution: L<string[]>;
   stack: string[];
-  visual: "crm" | "mtt" | "bonus";
+  visual: "crm" | "operator" | "bonus";
   /** Add a real screenshot here (file in /public) to replace the illustrative interface. */
   screenshot?: Screenshot;
   study: {
@@ -26,121 +29,31 @@ const team = l("Team project · Contributor", "Командный проект �
 
 export const projects: Project[] = [
   {
-    slug: "tricolor-crm-migration",
-    name: l("Tricolor CRM Migration and Customer Accounts", "Миграция CRM Tricolor и личные кабинеты клиентов"),
+    slug: "operator-workspace",
+    name: l("Customer-Service Operator Workspace", "Единое рабочее место оператора клиентского сервиса"),
     kind: "team",
     badge: team,
     purpose: l(
-      "Development of CRM functionality and customer account services.",
-      "Разработка функциональности CRM и сервисов личных кабинетов клиентов.",
+      "One workspace where operators handle every communication channel and see the customer's details.",
+      "Одно рабочее место, где оператор работает со всеми каналами связи и видит данные клиента.",
     ),
-    visual: "crm",
+    result: l(
+      "Key endpoints respond about 3× faster: 500–700 ms down to 150–220 ms.",
+      "Ключевые эндпоинты отвечают примерно в 3 раза быстрее: с 500–700 мс до 150–220 мс.",
+    ),
+    visual: "operator",
     highlights: l(
       [
-        "Contributed to the migration from Microsoft Dynamics CRM 2013 to Dynamics 365.",
-        "Wrote forward and rollback SQL scripts for partial migrations and incremental transfers.",
-        "Extended CRM entities, business rules and plugins, and integrations with internal customer systems.",
-        "Contributed to customer accounts for service access, subscriptions and settings.",
+        "Built the backend APIs and the Vue.js interface for request forms, customer cards and process statuses.",
+        "Connected the CRM to payment, telephony and messaging services, with retry and circuit-breaker policies for failures.",
+        "Tuned PostgreSQL queries, indexes and partitioning behind the key endpoints.",
+        "Validated input on both the client and the server.",
       ],
       [
-        "Участвовал в миграции с Microsoft Dynamics CRM 2013 на Dynamics 365.",
-        "Написал SQL-скрипты миграции и отката для частичных миграций и инкрементальных переносов.",
-        "Расширял сущности, бизнес-правила и плагины CRM, а также интеграции с внутренними клиентскими системами.",
-        "Участвовал в разработке личных кабинетов: доступ к услугам, подписки и настройки.",
-      ],
-    ),
-    contribution: l(
-      [
-        "Contributed to the migration from Microsoft Dynamics CRM 2013 to Dynamics 365.",
-        "Prepared the new environment, aligned database content and supported parallel testing.",
-        "Wrote forward and rollback SQL scripts for partial migrations and incremental transfers.",
-        "Extended CRM entities, business rules and plugins.",
-        "Extended CRM business logic and integrations with internal customer systems.",
-        "Contributed to customer accounts for service access, subscriptions and settings.",
-        "Supported load, integration and regression testing.",
-      ],
-      [
-        "Участвовал в миграции с Microsoft Dynamics CRM 2013 на Dynamics 365.",
-        "Подготовил новое окружение, сверил содержимое базы данных и поддержал параллельное тестирование.",
-        "Написал SQL-скрипты миграции и отката для частичных миграций и инкрементальных переносов.",
-        "Расширял сущности, бизнес-правила и плагины CRM.",
-        "Расширял бизнес-логику CRM и интеграции с внутренними клиентскими системами.",
-        "Участвовал в разработке личных кабинетов: доступ к услугам, подписки и настройки.",
-        "Поддерживал нагрузочное, интеграционное и регрессионное тестирование.",
-      ],
-    ),
-    stack: ["C#/.NET", "Microsoft Dynamics CRM/365", "SQL", "REST API", "Vue.js"],
-    study: {
-      overview: l(
-        [
-          "I work on Tricolor applications at Smart Team Service as a full stack and backend developer.",
-          "The project had two parts: moving the CRM from Microsoft Dynamics CRM 2013 to Dynamics 365, and extending the customer account services built around it.",
-        ],
-        [
-          "Я работаю над приложениями Tricolor в Smart Team Service в роли full stack и backend-разработчика.",
-          "У проекта две части: перенос CRM с Microsoft Dynamics CRM 2013 на Dynamics 365 и развитие сервисов личных кабинетов вокруг неё.",
-        ],
-      ),
-      role: l(
-        [
-          "I was one contributor in a team. The work below is my part of the project, not the whole programme.",
-          "My scope covered migration preparation and SQL scripts, CRM business logic and integrations, customer account features and testing support.",
-        ],
-        [
-          "Я был одним из участников команды. Ниже описана моя часть работы, а не весь проект целиком.",
-          "В мою зону входили подготовка миграции и SQL-скрипты, бизнес-логика и интеграции CRM, функциональность личных кабинетов и поддержка тестирования.",
-        ],
-      ),
-      decisions: l(
-        [
-          "Partial migrations and incremental transfers each had a forward script and a rollback script, so a step could be reversed.",
-          "Parallel testing was supported before cutover.",
-          "Load, integration and regression testing was carried out around the migration.",
-        ],
-        [
-          "Для частичных миграций и инкрементальных переносов делались скрипты и вперёд, и назад, чтобы любой шаг можно было откатить.",
-          "Перед переключением поддерживалось параллельное тестирование.",
-          "Вокруг миграции проводилось нагрузочное, интеграционное и регрессионное тестирование.",
-        ],
-      ),
-      delivered: l(
-        [
-          "A new Dynamics 365 environment with database content aligned to the existing data.",
-          "Forward and rollback SQL scripts for partial migrations and incremental transfers.",
-          "Extended CRM entities, business rules and plugins, with integrations to internal customer systems.",
-          "Customer accounts for service access, subscriptions and settings.",
-          "No performance figures or data volumes are published for this project.",
-        ],
-        [
-          "Новое окружение Dynamics 365 с данными, сверенными с существующими.",
-          "SQL-скрипты миграции и отката для частичных миграций и инкрементальных переносов.",
-          "Расширенные сущности, бизнес-правила и плагины CRM, а также интеграции с внутренними клиентскими системами.",
-          "Личные кабинеты: доступ к услугам, подписки и настройки.",
-          "Показатели производительности и объёмы данных по этому проекту не публикуются.",
-        ],
-      ),
-    },
-  },
-  {
-    slug: "mtt-commix",
-    name: l("MTT Commix and CRM Integrations", "MTT Commix и интеграции с CRM"),
-    kind: "team",
-    badge: team,
-    purpose: l(
-      "A unified workspace for customer-service communication and operator workflows.",
-      "Единое рабочее пространство для клиентской коммуникации и процессов операторов.",
-    ),
-    visual: "mtt",
-    highlights: l(
-      [
-        "Developed REST APIs in ASP.NET Core and Vue.js interfaces for request forms, customer cards and process statuses.",
-        "Integrated CRM with payment, telephony and messaging services, with retry and circuit-breaker policies.",
-        "Optimised PostgreSQL queries, indexes and partitioning. Response times for key endpoints fell from 500–700 ms to 150–220 ms.",
-      ],
-      [
-        "Разработал REST API на ASP.NET Core и интерфейсы на Vue.js: формы заявок, карточки клиентов и статусы процессов.",
-        "Интегрировал CRM с платёжными, телефонными и мессенджер-сервисами, добавил политики retry и circuit breaker.",
-        "Оптимизировал запросы, индексы и партиционирование PostgreSQL: время ответа ключевых эндпоинтов сократилось с 500–700 мс до 150–220 мс.",
+        "Сделал бэкенд API и интерфейс на Vue.js: формы заявок, карточки клиентов и статусы процессов.",
+        "Подключил CRM к платёжным, телефонным и мессенджер-сервисам, добавил политики retry и circuit breaker на случай сбоев.",
+        "Оптимизировал запросы, индексы и партиционирование PostgreSQL под ключевыми эндпоинтами.",
+        "Проверял входные данные и на клиенте, и на сервере.",
       ],
     ),
     contribution: l(
@@ -165,24 +78,20 @@ export const projects: Project[] = [
         "Участвовал в code review.",
       ],
     ),
-    stack: ["ASP.NET Core", "Vue.js", "PostgreSQL", "REST API", "Polly"],
+    stack: ["ASP.NET Core", "Vue.js", "PostgreSQL", "Polly"],
     study: {
       overview: l(
-        [
-          "I work on MTT applications at Smart Team Service. Commix is a unified customer-service platform that brings communication channels and customer tools into one workspace for operators.",
-        ],
-        [
-          "Я работаю над приложениями MTT в Smart Team Service. Commix — единая платформа клиентского сервиса, которая собирает каналы коммуникации и клиентские инструменты в одном рабочем пространстве оператора.",
-        ],
+        ["A customer-service platform that brings communication channels and customer tools into one workspace for operators. I worked on it as part of a team."],
+        ["Платформа клиентского сервиса, которая собирает каналы коммуникации и клиентские инструменты в одном рабочем пространстве оператора. Я работал над ней в составе команды."],
       ),
       role: l(
         [
-          "I worked in a team on the platform's backend and operator interface.",
-          "My scope covered ASP.NET Core APIs, Vue.js screens, validation, CRM integrations, PostgreSQL performance work, and code review.",
+          "I worked in a team on the backend and the operator interface.",
+          "My part covered ASP.NET Core APIs, Vue.js screens, validation, CRM integrations, PostgreSQL performance work and code review.",
         ],
         [
-          "Я работал в команде над бэкендом платформы и интерфейсом оператора.",
-          "В мою зону входили API на ASP.NET Core, экраны на Vue.js, валидация, интеграции CRM, оптимизация PostgreSQL и code review.",
+          "Я работал в команде над бэкендом и интерфейсом оператора.",
+          "В мою часть входили API на ASP.NET Core, экраны на Vue.js, валидация, интеграции CRM, оптимизация PostgreSQL и code review.",
         ],
       ),
       decisions: l(
@@ -214,25 +123,31 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "employee-bonus-management",
-    name: l("Employee Bonus Management System", "Система управления бонусами сотрудников"),
+    slug: "bonus-approval-system",
+    name: l("Employee Bonus Approval System", "Система согласования бонусов сотрудников"),
     kind: "freelance",
     badge: l("Freelance · Built for a UK client", "Фриланс · Для клиента из Великобритании"),
     purpose: l(
       "An internal application for submitting employee requests and managing approval decisions.",
       "Внутреннее приложение для подачи заявок сотрудников и управления решениями по ним.",
     ),
+    result: l(
+      "Four roles with their own access, deployed for a UK client.",
+      "Четыре роли с собственным доступом, развёрнуто для клиента из Великобритании.",
+    ),
     visual: "bonus",
     highlights: l(
       [
-        "Built JWT authentication and role-based access for employee, manager, SEO and admin roles.",
+        "Built login and role-based access for employee, manager, SEO and admin roles.",
         "Developed approval and rejection workflows. Decisions are visible to the employee.",
-        "Designed backend logic and PostgreSQL data structures, and deployed to a Kazakhstan-based VPS.",
+        "Designed the backend logic and PostgreSQL data structures, and added internal notes.",
+        "Deployed the application to a Kazakhstan-based VPS.",
       ],
       [
-        "Реализовал JWT-аутентификацию и ролевой доступ для ролей: сотрудник, руководитель, SEO и администратор.",
+        "Реализовал вход и ролевой доступ для ролей: сотрудник, руководитель, SEO и администратор.",
         "Разработал процессы одобрения и отклонения заявок. Решения видны сотруднику.",
-        "Спроектировал бэкенд-логику и структуры данных PostgreSQL, развернул приложение на VPS в Казахстане.",
+        "Спроектировал бэкенд-логику и структуры данных PostgreSQL, добавил внутренние заметки.",
+        "Развернул приложение на VPS в Казахстане.",
       ],
     ),
     contribution: l(
@@ -255,23 +170,15 @@ export const projects: Project[] = [
         "Развернул приложение на VPS в Казахстане для клиента из Великобритании.",
       ],
     ),
-    stack: ["Python", "React", "Node.js", "TypeScript", "PostgreSQL", "JWT"],
+    stack: ["Python", "React", "Node.js", "TypeScript", "PostgreSQL"],
     study: {
       overview: l(
-        [
-          "An internal application where employees submit requests and managers approve or reject them. I built it for a UK client as part of my freelance work.",
-        ],
-        [
-          "Внутреннее приложение, в котором сотрудники подают заявки, а руководители их одобряют или отклоняют. Я сделал его для клиента из Великобритании в рамках фриланс-работы.",
-        ],
+        ["An internal application where employees submit requests and managers approve or reject them. I built it for a UK client as part of my freelance work."],
+        ["Внутреннее приложение, в котором сотрудники подают заявки, а руководители их одобряют или отклоняют. Я сделал его для клиента из Великобритании в рамках фриланс-работы."],
       ),
       role: l(
-        [
-          "This was a freelance build. My scope covered backend logic, PostgreSQL data structures, authentication, roles, the approval workflow and deployment.",
-        ],
-        [
-          "Это была фриланс-разработка. В мою зону входили бэкенд-логика, структуры данных PostgreSQL, аутентификация, роли, процесс согласования и развёртывание.",
-        ],
+        ["This was a freelance build. My scope covered backend logic, PostgreSQL data structures, authentication, roles, the approval workflow and deployment."],
+        ["Это была фриланс-разработка. В мою зону входили бэкенд-логика, структуры данных PostgreSQL, аутентификация, роли, процесс согласования и развёртывание."],
       ),
       decisions: l(
         [
@@ -303,17 +210,107 @@ export const projects: Project[] = [
       ),
     },
   },
+  {
+    slug: "customer-accounts-crm",
+    name: l("Customer Accounts and CRM for a Subscription Service", "Личные кабинеты и CRM для сервиса по подписке"),
+    kind: "team",
+    badge: team,
+    purpose: l(
+      "Self-service accounts where customers manage access, subscriptions and settings, backed by a CRM.",
+      "Личные кабинеты, где клиенты управляют доступом, подписками и настройками, с CRM за ними.",
+    ),
+    result: l(
+      "Customers manage their service, subscriptions and settings in their own account.",
+      "Клиенты управляют услугой, подписками и настройками в своём личном кабинете.",
+    ),
+    visual: "crm",
+    highlights: l(
+      [
+        "Contributed to customer accounts for service access, subscriptions and settings.",
+        "Extended CRM business rules, plugins and integrations with internal customer systems.",
+        "Supported load, integration and regression testing.",
+        "Also took part in moving the CRM to Dynamics 365, with a rollback script for every stage.",
+      ],
+      [
+        "Участвовал в разработке личных кабинетов: доступ к услугам, подписки и настройки.",
+        "Расширял бизнес-правила, плагины и интеграции CRM с внутренними клиентскими системами.",
+        "Поддерживал нагрузочное, интеграционное и регрессионное тестирование.",
+        "Также участвовал в переносе CRM на Dynamics 365, с откатом для каждого этапа.",
+      ],
+    ),
+    contribution: l(
+      [
+        "Contributed to customer accounts for service access, subscriptions and settings.",
+        "Extended CRM entities, business rules and plugins.",
+        "Extended CRM business logic and integrations with internal customer systems.",
+        "Supported load, integration and regression testing.",
+        "Contributed to the CRM migration to Dynamics 365: prepared the new environment, aligned database content and supported parallel testing.",
+        "Wrote forward and rollback SQL scripts for partial migrations and incremental transfers.",
+      ],
+      [
+        "Участвовал в разработке личных кабинетов: доступ к услугам, подписки и настройки.",
+        "Расширял сущности, бизнес-правила и плагины CRM.",
+        "Расширял бизнес-логику CRM и интеграции с внутренними клиентскими системами.",
+        "Поддерживал нагрузочное, интеграционное и регрессионное тестирование.",
+        "Участвовал в переносе CRM на Dynamics 365: подготовил новое окружение, сверил содержимое базы данных и поддержал параллельное тестирование.",
+        "Написал SQL-скрипты миграции и отката для частичных миграций и инкрементальных переносов.",
+      ],
+    ),
+    stack: ["C#/.NET", "Dynamics 365", "Vue.js"],
+    study: {
+      overview: l(
+        ["A CRM and customer account system for a subscription service. Customers use the accounts to manage their access to the service, their subscriptions and their settings, and the CRM sits behind them."],
+        ["CRM и система личных кабинетов для сервиса по подписке. В кабинетах клиенты управляют доступом к услуге, подписками и настройками, а за ними работает CRM."],
+      ),
+      role: l(
+        [
+          "I was one contributor in a team. The work below is my part of the project, not the whole programme.",
+          "My part covered customer account features, CRM business logic and integrations, testing support and the move to Dynamics 365.",
+        ],
+        [
+          "Я был одним из участников команды. Ниже описана моя часть работы, а не весь проект целиком.",
+          "В мою часть входили функциональность личных кабинетов, бизнес-логика и интеграции CRM, поддержка тестирования и перенос на Dynamics 365.",
+        ],
+      ),
+      decisions: l(
+        [
+          "Changes to the live system were made in stages, each with a forward and a rollback script, so a step could be reversed.",
+          "Parallel testing was supported before cutover.",
+          "Load, integration and regression testing was carried out around the changes.",
+        ],
+        [
+          "Изменения в работающей системе вносились этапами, каждый со скриптом вперёд и скриптом отката, чтобы шаг можно было отменить.",
+          "Перед переключением поддерживалось параллельное тестирование.",
+          "Вокруг изменений проводилось нагрузочное, интеграционное и регрессионное тестирование.",
+        ],
+      ),
+      delivered: l(
+        [
+          "Customer accounts for service access, subscriptions and settings.",
+          "Extended CRM entities, business rules and plugins, with integrations to internal customer systems.",
+          "The CRM running on Dynamics 365, moved over in stages with rollback scripts.",
+          "No performance figures or data volumes are published for this project.",
+        ],
+        [
+          "Личные кабинеты: доступ к услугам, подписки и настройки.",
+          "Расширенные сущности, бизнес-правила и плагины CRM, а также интеграции с внутренними клиентскими системами.",
+          "CRM работает на Dynamics 365: перенос выполнен этапами со скриптами отката.",
+          "Показатели производительности и объёмы данных по этому проекту не публикуются.",
+        ],
+      ),
+    },
+  },
 ];
 
 export const additionalProjects = [
   {
-    name: l("Tournament Management System", "Система управления турнирами"),
+    name: l("Live Tournament Scoring", "Живой подсчёт очков на турнирах"),
     note: l("Freelance", "Фриланс"),
     description: l(
       "Participant records and referee score entry, with live results showing the current highest score.",
       "Учёт участников и ввод оценок судьями; живые результаты показывают текущий лучший балл.",
     ),
-    stack: ["Python", "JavaScript", "HTML", "CSS"],
+    stack: ["Python", "JavaScript"],
   },
   {
     name: l("Amateur Figure Skating Association Portal", "Портал ассоциации любительского фигурного катания"),
@@ -325,11 +322,11 @@ export const additionalProjects = [
     stack: [] as string[],
   },
   {
-    name: l("Smart Team Service Website", "Сайт Smart Team Service"),
+    name: l("Company Landing Page", "Лендинг компании"),
     note: l("", ""),
     description: l(
-      "Developed a company landing page presenting its services and advantages.",
-      "Разработал лендинг компании, в котором представлены её услуги и преимущества.",
+      "Developed a responsive landing page presenting a company's services and advantages.",
+      "Разработал адаптивный лендинг, в котором представлены услуги и преимущества компании.",
     ),
     stack: [] as string[],
   },

@@ -31,6 +31,10 @@ export default function ProjectFeature({
           </p>
           <h3 className="text-[1.75rem] font-medium leading-tight tracking-tight md:text-[2rem]">{project.name[lang]}</h3>
           <p className="mt-3 text-muted">{project.purpose[lang]}</p>
+          <p className="mt-5 border-l-2 border-accent pl-4 font-medium">
+            <span className="block font-mono text-[0.72rem] font-normal text-muted">{t.resultLabel}</span>
+            {project.result[lang]}
+          </p>
           <p className="mb-2 mt-7 text-[0.95rem] font-medium">{t.contribution}</p>
           <ul className="space-y-2 text-[0.98rem]">
             {project.highlights[lang].map((h) => (
