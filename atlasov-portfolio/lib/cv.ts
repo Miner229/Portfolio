@@ -4,8 +4,8 @@ import type { Lang } from "@/data/i18n";
 
 /** Drop PDFs with these exact names into /public. */
 export const CV_FILES: Record<Lang, string> = {
-  en: "Alexei-Atlasov-CV.pdf",
-  ru: "Alexei-Atlasov-CV-ru.pdf",
+  en: "Timur-Kuzhelev-CV.pdf",
+  ru: "Timur-Kuzhelev-CV-ru.pdf",
 };
 
 const exists = (name: string) => existsSync(path.join(process.cwd(), "public", name));

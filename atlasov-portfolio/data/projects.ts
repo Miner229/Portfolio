@@ -2,6 +2,19 @@ import { l, type L } from "./i18n";
 
 export type Screenshot = { src: string; alt: L; width: number; height: number };
 
+/** `own` marks the parts I built or worked on; the rest are systems they connect to. */
+export type DiagramNode = { title: L; detail?: L; own: boolean };
+
+export type Diagram = {
+  caption: L;
+  /** Draws arrowheads: the rows are a sequence, not just connections. */
+  directed?: boolean;
+  /** Rows from top to bottom. `link` labels the connector above a row. */
+  layers: { link?: L; nodes: DiagramNode[] }[];
+  steps?: { title: L; items: L<string[]> };
+  note?: L;
+};
+
 export type Project = {
   slug: string;
   name: L;
@@ -10,209 +23,167 @@ export type Project = {
   purpose: L;
   /** One line about what the finished system gives its users. */
   result: L;
-  /** Short list for the home page. */
-  highlights: L<string[]>;
   contribution: L<string[]>;
   stack: string[];
-  visual: "crm" | "operator" | "bonus";
-  /** Add a real screenshot here (file in /public) to replace the illustrative interface. */
+  diagram: Diagram;
+  /** A real screenshot (file in /public) is shown under the diagram when set. */
   screenshot?: Screenshot;
   study: {
     overview: L<string[]>;
-    role: L<string[]>;
-    decisions: L<string[]>;
-    delivered: L<string[]>;
+    /** Only for decisions that the list of work does not already say. */
+    approach?: L<string[]>;
+    outcome: L<string[]>;
   };
 };
 
-const team = l("Team project · Contributor", "Командный проект · Участник");
+const team = l("Team project, I was a contributor", "Командный проект, я был участником");
 
 export const projects: Project[] = [
   {
     slug: "operator-workspace",
-    name: l("Customer-Service Operator Workspace", "Единое рабочее место оператора клиентского сервиса"),
+    name: l("Customer-service operator workspace", "Единое рабочее место оператора клиентского сервиса"),
     kind: "team",
     badge: team,
     purpose: l(
-      "One workspace where operators handle every communication channel and see the customer's details.",
+      "One workspace where operators handle every communication channel and see the customer’s details.",
       "Одно рабочее место, где оператор работает со всеми каналами связи и видит данные клиента.",
     ),
     result: l(
-      "Key endpoints respond about 3× faster: 500–700 ms down to 150–220 ms.",
-      "Ключевые эндпоинты отвечают примерно в 3 раза быстрее: с 500–700 мс до 150–220 мс.",
-    ),
-    visual: "operator",
-    highlights: l(
-      [
-        "Built the backend APIs and the Vue.js interface for request forms, customer cards and process statuses.",
-        "Connected the CRM to payment, telephony and messaging services, with retry and circuit-breaker policies for failures.",
-        "Tuned PostgreSQL queries, indexes and partitioning behind the key endpoints.",
-        "Validated input on both the client and the server.",
-      ],
-      [
-        "Сделал бэкенд API и интерфейс на Vue.js: формы заявок, карточки клиентов и статусы процессов.",
-        "Подключил CRM к платёжным, телефонным и мессенджер-сервисам, добавил политики retry и circuit breaker на случай сбоев.",
-        "Оптимизировал запросы, индексы и партиционирование PostgreSQL под ключевыми эндпоинтами.",
-        "Проверял входные данные и на клиенте, и на сервере.",
-      ],
+      "Key endpoints went from 500–700 ms to 150–220 ms, about 3× faster.",
+      "Ключевые эндпоинты стали отвечать примерно в 3 раза быстрее: 150–220 мс вместо 500–700 мс.",
     ),
     contribution: l(
       [
         "Developed REST APIs using ASP.NET Core.",
         "Built Vue.js interfaces for request forms, customer cards and process statuses.",
-        "Implemented validation on the client and server.",
-        "Integrated CRM with payment, telephony and messaging services.",
+        "Implemented validation on both the client and the server.",
+        "Integrated the CRM with payment, telephony and messaging services.",
+        "Added retry and circuit-breaker policies for those external services.",
         "Optimised PostgreSQL queries, indexes and partitioning.",
-        "Reduced response times for key endpoints from 500–700 ms to 150–220 ms.",
-        "Added retry and circuit-breaker policies for external integrations.",
-        "Participated in code review.",
+        "Took part in code review.",
       ],
       [
         "Разработал REST API на ASP.NET Core.",
         "Сделал интерфейсы на Vue.js: формы заявок, карточки клиентов и статусы процессов.",
-        "Реализовал валидацию на клиенте и на сервере.",
+        "Реализовал валидацию и на клиенте, и на сервере.",
         "Интегрировал CRM с платёжными, телефонными и мессенджер-сервисами.",
+        "Добавил для этих внешних сервисов политики retry и circuit breaker.",
         "Оптимизировал запросы, индексы и партиционирование PostgreSQL.",
-        "Сократил время ответа ключевых эндпоинтов с 500–700 мс до 150–220 мс.",
-        "Добавил политики retry и circuit breaker для внешних интеграций.",
         "Участвовал в code review.",
       ],
     ),
     stack: ["ASP.NET Core", "Vue.js", "PostgreSQL", "Polly"],
+    diagram: {
+      caption: l("How the parts connect", "Как связаны части системы"),
+      layers: [
+        {
+          nodes: [
+            {
+              title: l("Operator screens", "Экраны оператора"),
+              detail: l("Vue.js: request forms, customer cards, statuses", "Vue.js: формы заявок, карточки клиентов, статусы"),
+              own: true,
+            },
+          ],
+        },
+        {
+          link: l("input validated on both sides", "проверка данных с обеих сторон"),
+          nodes: [
+            {
+              title: l("REST API and database", "REST API и база данных"),
+              detail: l(
+                "ASP.NET Core and PostgreSQL, with tuned queries, indexes and partitioning",
+                "ASP.NET Core и PostgreSQL: оптимизация запросов, индексов и партиций",
+              ),
+              own: true,
+            },
+          ],
+        },
+        {
+          link: l("CRM integrations with retry and circuit breaker", "интеграции CRM: retry и circuit breaker"),
+          nodes: [
+            { title: l("Payments", "Платежи"), own: false },
+            { title: l("Telephony", "Телефония"), own: false },
+            { title: l("Messaging", "Мессенджеры"), own: false },
+          ],
+        },
+      ],
+    },
     study: {
       overview: l(
-        ["A customer-service platform that brings communication channels and customer tools into one workspace for operators. I worked on it as part of a team."],
-        ["Платформа клиентского сервиса, которая собирает каналы коммуникации и клиентские инструменты в одном рабочем пространстве оператора. Я работал над ней в составе команды."],
+        ["I worked on this platform as part of a team, on both the backend and the operator interface."],
+        ["Я работал над этой платформой в команде: и над бэкендом, и над интерфейсом оператора."],
       ),
-      role: l(
-        [
-          "I worked in a team on the backend and the operator interface.",
-          "My part covered ASP.NET Core APIs, Vue.js screens, validation, CRM integrations, PostgreSQL performance work and code review.",
-        ],
-        [
-          "Я работал в команде над бэкендом и интерфейсом оператора.",
-          "В мою часть входили API на ASP.NET Core, экраны на Vue.js, валидация, интеграции CRM, оптимизация PostgreSQL и code review.",
-        ],
-      ),
-      decisions: l(
-        [
-          "Validation runs on both the client and the server.",
-          "Calls to payment, telephony and messaging services use retry and circuit-breaker policies.",
-          "Slow endpoints were addressed through PostgreSQL query, index and partitioning changes.",
-        ],
-        [
-          "Валидация выполняется и на клиенте, и на сервере.",
-          "Вызовы платёжных, телефонных и мессенджер-сервисов защищены политиками retry и circuit breaker.",
-          "Медленные эндпоинты ускоряли за счёт изменений в запросах, индексах и партиционировании PostgreSQL.",
-        ],
-      ),
-      delivered: l(
-        [
-          "Response times for key endpoints fell from 500–700 ms to 150–220 ms. The figure applies to key endpoints, not to the whole platform.",
-          "REST APIs and Vue.js interfaces for request forms, customer cards and process statuses.",
-          "CRM integrated with payment, telephony and messaging services.",
-          "Retry and circuit-breaker policies on external integrations.",
-        ],
-        [
-          "Время ответа ключевых эндпоинтов сократилось с 500–700 мс до 150–220 мс. Цифра относится к ключевым эндпоинтам, а не ко всей платформе.",
-          "REST API и интерфейсы на Vue.js для форм заявок, карточек клиентов и статусов процессов.",
-          "CRM интегрирована с платёжными, телефонными и мессенджер-сервисами.",
-          "Политики retry и circuit breaker для внешних интеграций.",
-        ],
+      outcome: l(
+        ["The response-time figure applies to the key endpoints, not to the whole platform."],
+        ["Цифра по времени ответа относится к ключевым эндпоинтам, а не ко всей платформе."],
       ),
     },
   },
   {
     slug: "bonus-approval-system",
-    name: l("Employee Bonus Approval System", "Система согласования бонусов сотрудников"),
+    name: l("Employee bonus approval system", "Система согласования бонусов сотрудников"),
     kind: "freelance",
-    badge: l("Freelance · Built for a UK client", "Фриланс · Для клиента из Великобритании"),
+    badge: l("Freelance, for a UK client", "Фриланс, клиент из Великобритании"),
     purpose: l(
-      "An internal application for submitting employee requests and managing approval decisions.",
-      "Внутреннее приложение для подачи заявок сотрудников и управления решениями по ним.",
+      "An internal application where employees submit requests and management approves or rejects them.",
+      "Внутреннее приложение, в котором сотрудники подают заявки, а руководство их одобряет или отклоняет.",
     ),
     result: l(
-      "Four roles with their own access, deployed for a UK client.",
-      "Четыре роли с собственным доступом, развёрнуто для клиента из Великобритании.",
-    ),
-    visual: "bonus",
-    highlights: l(
-      [
-        "Built login and role-based access for employee, manager, SEO and admin roles.",
-        "Developed approval and rejection workflows. Decisions are visible to the employee.",
-        "Designed the backend logic and PostgreSQL data structures, and added internal notes.",
-        "Deployed the application to a Kazakhstan-based VPS.",
-      ],
-      [
-        "Реализовал вход и ролевой доступ для ролей: сотрудник, руководитель, SEO и администратор.",
-        "Разработал процессы одобрения и отклонения заявок. Решения видны сотруднику.",
-        "Спроектировал бэкенд-логику и структуры данных PostgreSQL, добавил внутренние заметки.",
-        "Развернул приложение на VPS в Казахстане.",
-      ],
+      "Deployed for a UK client, with separate access for four roles.",
+      "Развёрнуто для клиента из Великобритании, с отдельным доступом для четырёх ролей.",
     ),
     contribution: l(
       [
         "Built JWT authentication and role-based access.",
         "Implemented separate employee, manager, SEO and admin roles.",
         "Developed approval and rejection workflows.",
-        "Made management decisions visible to the relevant employee.",
-        "Designed backend logic and PostgreSQL data structures.",
+        "Made management decisions visible to the employee who made the request.",
+        "Designed the backend logic and PostgreSQL data structures.",
         "Added internal notes.",
-        "Deployed the application to a Kazakhstan-based VPS for a UK client.",
+        "Deployed the application to a VPS.",
       ],
       [
         "Реализовал JWT-аутентификацию и ролевой доступ.",
-        "Реализовал отдельные роли: сотрудник, руководитель, SEO и администратор.",
+        "Сделал отдельные роли: сотрудник, руководитель, SEO и администратор.",
         "Разработал процессы одобрения и отклонения заявок.",
-        "Сделал решения руководства видимыми для соответствующего сотрудника.",
+        "Сделал решение руководства видимым для сотрудника, подавшего заявку.",
         "Спроектировал бэкенд-логику и структуры данных PostgreSQL.",
         "Добавил внутренние заметки.",
-        "Развернул приложение на VPS в Казахстане для клиента из Великобритании.",
+        "Развернул приложение на VPS.",
       ],
     ),
     stack: ["Python", "React", "Node.js", "TypeScript", "PostgreSQL"],
+    diagram: {
+      caption: l("How a request moves through the application", "Как заявка проходит через приложение"),
+      directed: true,
+      layers: [
+        { nodes: [{ title: l("Employee", "Сотрудник"), detail: l("submits a request", "подаёт заявку"), own: true }] },
+        {
+          nodes: [
+            { title: l("Manager", "Руководитель"), detail: l("approves or rejects it", "одобряет или отклоняет"), own: true },
+          ],
+        },
+        { nodes: [{ title: l("Employee", "Сотрудник"), detail: l("sees the decision", "видит решение"), own: true }] },
+      ],
+      note: l(
+        "Four roles with their own access (employee, manager, SEO, admin) using JWT. Data and internal notes are stored in PostgreSQL.",
+        "Четыре роли со своим доступом (сотрудник, руководитель, SEO, администратор) на JWT. Данные и внутренние заметки хранятся в PostgreSQL.",
+      ),
+    },
     study: {
       overview: l(
-        ["An internal application where employees submit requests and managers approve or reject them. I built it for a UK client as part of my freelance work."],
-        ["Внутреннее приложение, в котором сотрудники подают заявки, а руководители их одобряют или отклоняют. Я сделал его для клиента из Великобритании в рамках фриланс-работы."],
+        ["A freelance build for a UK client. I covered it from the data structures through to deployment."],
+        ["Фриланс-разработка для клиента из Великобритании. Я делал её целиком: от структур данных до развёртывания."],
       ),
-      role: l(
-        ["This was a freelance build. My scope covered backend logic, PostgreSQL data structures, authentication, roles, the approval workflow and deployment."],
-        ["Это была фриланс-разработка. В мою зону входили бэкенд-логика, структуры данных PostgreSQL, аутентификация, роли, процесс согласования и развёртывание."],
-      ),
-      decisions: l(
-        [
-          "Access is split across four roles: employee, manager, SEO and admin, using JWT authentication and role-based access.",
-          "Management decisions are shown to the employee who made the request.",
-          "The application runs on a Kazakhstan-based VPS.",
-        ],
-        [
-          "Доступ разделён между четырьмя ролями: сотрудник, руководитель, SEO и администратор. Используются JWT-аутентификация и ролевой доступ.",
-          "Решения руководства показываются сотруднику, который подал заявку.",
-          "Приложение работает на VPS в Казахстане.",
-        ],
-      ),
-      delivered: l(
-        [
-          "Separate employee, manager, SEO and admin roles.",
-          "Approval and rejection flows, with decisions visible to the employee.",
-          "Internal notes.",
-          "A deployed application on a VPS for the client.",
-          "No usage or performance figures are published for this project.",
-        ],
-        [
-          "Отдельные роли: сотрудник, руководитель, SEO и администратор.",
-          "Процессы одобрения и отклонения с видимостью решений для сотрудника.",
-          "Внутренние заметки.",
-          "Развёрнутое на VPS приложение для клиента.",
-          "Данные об использовании и производительности по этому проекту не публикуются.",
-        ],
+      outcome: l(
+        ["Each decision reaches the employee who asked, inside the application. No usage or performance figures are published for this project."],
+        ["Сотрудник видит решение по своей заявке прямо в приложении. Данные об использовании и производительности по этому проекту не публикуются."],
       ),
     },
   },
   {
     slug: "customer-accounts-crm",
-    name: l("Customer Accounts and CRM for a Subscription Service", "Личные кабинеты и CRM для сервиса по подписке"),
+    name: l("Customer accounts and CRM for a subscription service", "Личные кабинеты и CRM для сервиса по подписке"),
     kind: "team",
     badge: team,
     purpose: l(
@@ -220,23 +191,8 @@ export const projects: Project[] = [
       "Личные кабинеты, где клиенты управляют доступом, подписками и настройками, с CRM за ними.",
     ),
     result: l(
-      "Customers manage their service, subscriptions and settings in their own account.",
-      "Клиенты управляют услугой, подписками и настройками в своём личном кабинете.",
-    ),
-    visual: "crm",
-    highlights: l(
-      [
-        "Contributed to customer accounts for service access, subscriptions and settings.",
-        "Extended CRM business rules, plugins and integrations with internal customer systems.",
-        "Supported load, integration and regression testing.",
-        "Also took part in moving the CRM to Dynamics 365, with a rollback script for every stage.",
-      ],
-      [
-        "Участвовал в разработке личных кабинетов: доступ к услугам, подписки и настройки.",
-        "Расширял бизнес-правила, плагины и интеграции CRM с внутренними клиентскими системами.",
-        "Поддерживал нагрузочное, интеграционное и регрессионное тестирование.",
-        "Также участвовал в переносе CRM на Dynamics 365, с откатом для каждого этапа.",
-      ],
+      "The CRM moved to Dynamics 365 in stages, each with a way to roll back.",
+      "CRM перенесли на Dynamics 365 этапами, каждый с возможностью отката.",
     ),
     contribution: l(
       [
@@ -257,46 +213,58 @@ export const projects: Project[] = [
       ],
     ),
     stack: ["C#/.NET", "Dynamics 365", "Vue.js"],
+    diagram: {
+      caption: l("How the parts connect", "Как связаны части системы"),
+      layers: [
+        {
+          nodes: [
+            {
+              title: l("Customer accounts", "Личные кабинеты"),
+              detail: l("access, subscriptions, settings", "доступ, подписки, настройки"),
+              own: true,
+            },
+          ],
+        },
+        {
+          nodes: [
+            {
+              title: l("CRM on Dynamics 365", "CRM на Dynamics 365"),
+              detail: l("entities, business rules, plugins", "сущности, правила, плагины"),
+              own: true,
+            },
+          ],
+        },
+        {
+          link: l("integrations", "интеграции"),
+          nodes: [{ title: l("Internal customer systems", "Внутренние клиентские системы"), own: false }],
+        },
+      ],
+      steps: {
+        title: l("The team’s move to Dynamics 365", "Перенос на Dynamics 365 командой"),
+        items: l(
+          ["Prepare the new environment", "Align database content", "Transfer in increments, each with a rollback script", "Test in parallel before cutover"],
+          ["Подготовить новое окружение", "Сверить содержимое базы данных", "Переносить частями, каждую со скриптом отката", "Тестировать параллельно перед переключением"],
+        ),
+      },
+    },
     study: {
       overview: l(
-        ["A CRM and customer account system for a subscription service. Customers use the accounts to manage their access to the service, their subscriptions and their settings, and the CRM sits behind them."],
-        ["CRM и система личных кабинетов для сервиса по подписке. В кабинетах клиенты управляют доступом к услуге, подписками и настройками, а за ними работает CRM."],
+        ["I was one contributor in a team. The work below is my part, not the whole programme."],
+        ["Я был одним из участников команды. Ниже описана моя часть работы, а не весь проект целиком."],
       ),
-      role: l(
-        [
-          "I was one contributor in a team. The work below is my part of the project, not the whole programme.",
-          "My part covered customer account features, CRM business logic and integrations, testing support and the move to Dynamics 365.",
-        ],
-        [
-          "Я был одним из участников команды. Ниже описана моя часть работы, а не весь проект целиком.",
-          "В мою часть входили функциональность личных кабинетов, бизнес-логика и интеграции CRM, поддержка тестирования и перенос на Dynamics 365.",
-        ],
-      ),
-      decisions: l(
+      approach: l(
         [
           "Changes to the live system were made in stages, each with a forward and a rollback script, so a step could be reversed.",
           "Parallel testing was supported before cutover.",
-          "Load, integration and regression testing was carried out around the changes.",
         ],
         [
           "Изменения в работающей системе вносились этапами, каждый со скриптом вперёд и скриптом отката, чтобы шаг можно было отменить.",
           "Перед переключением поддерживалось параллельное тестирование.",
-          "Вокруг изменений проводилось нагрузочное, интеграционное и регрессионное тестирование.",
         ],
       ),
-      delivered: l(
-        [
-          "Customer accounts for service access, subscriptions and settings.",
-          "Extended CRM entities, business rules and plugins, with integrations to internal customer systems.",
-          "The CRM running on Dynamics 365, moved over in stages with rollback scripts.",
-          "No performance figures or data volumes are published for this project.",
-        ],
-        [
-          "Личные кабинеты: доступ к услугам, подписки и настройки.",
-          "Расширенные сущности, бизнес-правила и плагины CRM, а также интеграции с внутренними клиентскими системами.",
-          "CRM работает на Dynamics 365: перенос выполнен этапами со скриптами отката.",
-          "Показатели производительности и объёмы данных по этому проекту не публикуются.",
-        ],
+      outcome: l(
+        ["Customers manage their access, subscriptions and settings in their own account. No performance figures or data volumes are published for this project."],
+        ["Клиенты управляют доступом, подписками и настройками в личном кабинете. Показатели производительности и объёмы данных по этому проекту не публикуются."],
       ),
     },
   },
@@ -304,7 +272,7 @@ export const projects: Project[] = [
 
 export const additionalProjects = [
   {
-    name: l("Live Tournament Scoring", "Живой подсчёт очков на турнирах"),
+    name: l("Live tournament scoring", "Живой подсчёт очков на турнирах"),
     note: l("Freelance", "Фриланс"),
     description: l(
       "Participant records and referee score entry, with live results showing the current highest score.",
@@ -313,31 +281,13 @@ export const additionalProjects = [
     stack: ["Python", "JavaScript"],
   },
   {
-    name: l("Amateur Figure Skating Association Portal", "Портал ассоциации любительского фигурного катания"),
+    name: l("Amateur figure skating association portal", "Портал ассоциации любительского фигурного катания"),
     note: l("Team contribution", "Участие в команде"),
     description: l(
-      "Contributed to a shared portal for athletes and organisations, supporting competition processes and access to amateur figure skating.",
-      "Участвовал в разработке общего портала для спортсменов и организаций: поддержка соревновательных процессов и доступ к любительскому фигурному катанию.",
+      "Contributed to a shared portal for athletes and organisations that supports competition processes and access to amateur figure skating.",
+      "Участвовал в разработке общего портала для спортсменов и организаций: соревновательные процессы и доступ к любительскому фигурному катанию.",
     ),
     stack: [] as string[],
-  },
-  {
-    name: l("Company Landing Page", "Лендинг компании"),
-    note: l("", ""),
-    description: l(
-      "Developed a responsive landing page presenting a company's services and advantages.",
-      "Разработал адаптивный лендинг, в котором представлены услуги и преимущества компании.",
-    ),
-    stack: [] as string[],
-  },
-  {
-    name: l("AI Telegram Bot", "AI Telegram-бот"),
-    note: l("", ""),
-    description: l(
-      "Built a Llama-based Telegram bot for school-related use.",
-      "Создал Telegram-бота на базе языковой модели Llama для школьных задач.",
-    ),
-    stack: ["Python", "Llama"],
   },
 ];
 

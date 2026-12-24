@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import ArrowLink from "@/components/ArrowLink";
+import Bullets from "@/components/Bullets";
+import ContactButtons from "@/components/ContactButtons";
 import TechList from "@/components/TechList";
 import VisualFrame from "@/components/visuals/VisualFrame";
 import { pageMetadata } from "@/lib/metadata";
@@ -22,28 +23,16 @@ export function caseMetadata(lang: Lang, slug: string): Metadata {
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-4 border-t border-line py-10 md:grid-cols-12 md:gap-12 md:py-12">
-      <h2 className="text-lg font-medium text-muted md:col-span-3">{title}</h2>
-      <div className="md:col-span-9">{children}</div>
+    <section className="border-t-2 border-ink pb-10 pt-5">
+      <h2 className="display h3 mb-4">{title}</h2>
+      {children}
     </section>
-  );
-}
-
-function Bullets({ items }: { items: string[] }) {
-  return (
-    <ul className="max-w-[42rem] space-y-2.5">
-      {items.map((i) => (
-        <li key={i} className="relative pl-5 before:absolute before:left-0 before:text-accent before:content-['–']">
-          {i}
-        </li>
-      ))}
-    </ul>
   );
 }
 
 function Paras({ items }: { items: string[] }) {
   return (
-    <div className="max-w-[42rem] space-y-4">
+    <div className="max-w-[40rem] space-y-4">
       {items.map((p) => (
         <p key={p}>{p}</p>
       ))}
@@ -60,53 +49,55 @@ export default function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
   const next = projects[(index + 1) % projects.length];
 
   return (
-    <article className="mx-auto w-full max-w-[1160px] px-5 sm:px-8">
-      <header className="pb-12 pt-10 md:pb-16 md:pt-16">
-        <ArrowLink href={localePath(lang, "/projects")} direction="left">
+    <article className="wrap">
+      <header className="pb-10 pt-6 md:pt-10">
+        <Link href={localePath(lang, "/projects")} className="link">
           {t.case.back}
-        </ArrowLink>
-        <p className="mb-4 mt-12 font-mono text-[0.78rem] text-accent">{project.badge[lang]}</p>
-        <h1 className="max-w-[22ch] text-[clamp(2.1rem,5vw,3.7rem)] font-medium leading-[1.1] tracking-[-0.025em]">{project.name[lang]}</h1>
-        <p className="mt-6 max-w-[40rem] text-[1.2rem] text-muted">{project.purpose[lang]}</p>
-        <p className="mt-6 max-w-[40rem] border-l-2 border-accent pl-4 font-medium">
-          <span className="block font-mono text-[0.72rem] font-normal text-muted">{t.resultLabel}</span>
-          {project.result[lang]}
-        </p>
+        </Link>
+        <h1 className="display h1 mt-6 max-w-[24ch]">{project.name[lang]}</h1>
+        <p className="mt-3 font-semibold text-muted">{project.badge[lang]}</p>
+        <p className="mt-4 max-w-[40rem] text-[1.2rem]">{project.purpose[lang]}</p>
+        <p className="mt-4 max-w-[40rem] text-[1.35rem] font-semibold leading-snug text-field">{project.result[lang]}</p>
       </header>
 
-      <div className="group/feature pb-14">
-        <VisualFrame project={project} lang={lang} />
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+        <div className="lg:order-2 lg:col-span-6 lg:[@media(min-height:52rem)]:sticky lg:[@media(min-height:52rem)]:top-24">
+          <VisualFrame project={project} lang={lang} />
+        </div>
+        <div className="lg:col-span-6">
+          <Block title={t.case.context}>
+            <Paras items={project.study.overview[lang]} />
+          </Block>
+          <Block title={t.case.work}>
+            <Bullets items={project.contribution[lang]} />
+          </Block>
+          {project.study.approach && (
+            <Block title={t.case.approach}>
+              <Paras items={project.study.approach[lang]} />
+            </Block>
+          )}
+          <Block title={t.case.outcome}>
+            <Paras items={project.study.outcome[lang]} />
+          </Block>
+          <Block title={t.case.stack}>
+            <TechList items={project.stack} label={t.technologies} />
+          </Block>
+        </div>
       </div>
 
-      <Block title={t.case.overview}>
-        <Paras items={project.study.overview[lang]} />
-      </Block>
-      <Block title={t.case.role}>
-        <Paras items={project.study.role[lang]} />
-      </Block>
-      <Block title={t.case.work}>
-        <Bullets items={project.contribution[lang]} />
-      </Block>
-      <Block title={t.case.decisions}>
-        <Bullets items={project.study.decisions[lang]} />
-      </Block>
-      <Block title={t.case.delivered}>
-        <Bullets items={project.study.delivered[lang]} />
-      </Block>
-      <Block title={t.case.stack}>
-        <TechList items={project.stack} label={t.technologies} />
-      </Block>
+      <section className="rounded-lg bg-mist p-6 sm:p-10">
+        <h2 className="display h2">{t.case.ctaTitle}</h2>
+        <p className="mb-6 mt-3 max-w-[36rem]">{t.cta.text}</p>
+        <ContactButtons lang={lang} tone="paper" />
+      </section>
 
-      <nav aria-label={t.case.nav} className="flex flex-col gap-6 border-t border-line py-10 sm:flex-row sm:items-center sm:justify-between">
-        <ArrowLink href={localePath(lang, "/projects")} direction="left">
+      <nav aria-label={t.case.nav} className="flex flex-col gap-2 py-10 sm:flex-row sm:items-center sm:justify-between">
+        <Link href={localePath(lang, "/projects")} className="link">
           {t.case.backWork}
-        </ArrowLink>
-        <p className="text-[0.95rem] text-muted">
+        </Link>
+        <p className="text-muted">
           {t.case.next}:{" "}
-          <Link
-            href={localePath(lang, `/work/${next.slug}`)}
-            className="border-b border-ink font-medium text-ink hover:border-accent hover:text-accent"
-          >
+          <Link href={localePath(lang, `/work/${next.slug}`)} className="link">
             {next.name[lang]}
           </Link>
         </p>

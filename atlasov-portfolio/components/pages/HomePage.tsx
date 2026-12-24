@@ -1,182 +1,165 @@
 import Link from "next/link";
-import ArrowLink from "@/components/ArrowLink";
+import ContactButtons from "@/components/ContactButtons";
+import CopyEmail from "@/components/CopyEmail";
+import KeepHyphens from "@/components/KeepHyphens";
+import LatencyChart from "@/components/LatencyChart";
 import ProjectFeature from "@/components/ProjectFeature";
-import Reveal from "@/components/Reveal";
-import Section from "@/components/Section";
-import SectionIndex from "@/components/SectionIndex";
 import TechList from "@/components/TechList";
-import TechStrip from "@/components/TechStrip";
 import { localePath, type Lang } from "@/data/i18n";
-import { additionalProjects, projects } from "@/data/projects";
-import { process, services } from "@/data/services";
-import { site, telegramHandle, telegramHref, ticker } from "@/data/site";
+import { additionalProjects, getProject, projects } from "@/data/projects";
+import { services, steps } from "@/data/services";
+import { emailHref, site } from "@/data/site";
 import { skills } from "@/data/skills";
 import { ui } from "@/data/ui";
 
-const btn = "px-6 py-3 font-medium";
-const solid = `${btn} bg-ink text-paper hover:bg-accent focus-visible:bg-accent`;
-const outline = `${btn} border border-ink hover:border-accent hover:text-accent focus-visible:border-accent`;
-const pad = (n: number) => String(n).padStart(2, "0");
-
 export default function HomePage({ lang }: { lang: Lang }) {
   const t = ui[lang];
-  const name = lang === "ru" ? "Алексей Атласов" : site.name;
-  const items = [
-    { id: "intro", label: t.index.intro },
-    { id: "work", label: t.index.work },
-    { id: "services", label: t.index.services },
-    { id: "process", label: t.index.process },
-    { id: "about", label: t.index.about },
-    { id: "contact", label: t.index.contact },
+  const facts = [
+    { label: t.facts.availability, value: t.facts.availabilityValue },
+    { label: t.facts.location, value: site.location[lang], extra: t.facts.overlapValue },
+    { label: t.facts.languages, value: t.facts.languagesValue },
   ];
 
   return (
     <>
-      <SectionIndex items={items} label={t.sectionsNav} />
-      <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-8">
-        {/* Introduction */}
-        <section id="intro" aria-labelledby="intro-title" className="pb-14 pt-14 md:pb-20 md:pt-24">
-          <p className="hero-in text-lg font-medium text-accent">
-            {name}, {site.role[lang]}
-          </p>
-          <h1
-            id="intro-title"
-            className="hero-in mt-5 max-w-[20ch] text-[clamp(2.3rem,5.6vw,4.6rem)] font-medium leading-[1.06] tracking-[-0.03em]"
-            style={{ animationDelay: "60ms" }}
-          >
-            {site.headline[lang]}
-          </h1>
-          <p
-            className="hero-in mt-8 max-w-[40rem] text-[1.2rem] leading-relaxed text-muted md:text-[1.3rem]"
-            style={{ animationDelay: "200ms" }}
-          >
-            {site.intro[lang]}
-          </p>
-          <div className="hero-in mt-10 flex flex-wrap gap-4" style={{ animationDelay: "300ms" }}>
-            <a href={telegramHref} target="_blank" rel="noopener noreferrer" className={solid}>
-              {t.discuss}
-            </a>
-            <a href="#work" className={outline}>
-              {t.seeProjects}
-            </a>
+      <section id="intro" aria-labelledby="intro-title" className="on-field bg-field text-white">
+        <div className="wrap grid gap-8 pb-10 pt-7 sm:pt-10 lg:grid-cols-12 lg:items-center lg:gap-14 lg:pb-16 lg:pt-16">
+          <div className="lg:col-span-7">
+            <h1 id="intro-title" className="display h1">
+              <KeepHyphens text={site.headline[lang]} />
+            </h1>
+            <p className="mt-4 max-w-[34rem] text-soft sm:mt-5 sm:text-[1.15rem]">{site.intro[lang]}</p>
+            <div className="mt-5 flex flex-wrap gap-3 sm:mt-7">
+              <a href={emailHref(lang)} className="btn btn-signal">
+                {t.emailMe}
+              </a>
+              <a href="#work" className="btn btn-line">
+                {t.seeWork}
+              </a>
+            </div>
           </div>
-          <dl
-            className="hero-in mt-14 grid gap-x-10 gap-y-5 border-t border-line pt-6 text-[0.95rem] md:grid-cols-[2fr_1fr]"
-            style={{ animationDelay: "400ms" }}
-          >
-            <div>
-              <dt className="text-muted">{t.hero.proofLabel}</dt>
-              <dd className="font-medium">{t.hero.proofValue}</dd>
-            </div>
-            <div>
-              <dt className="text-muted">{t.hero.locationLabel}</dt>
-              <dd className="font-medium">{t.hero.locationValue}</dd>
-            </div>
+          <div className="lg:col-span-5">
+            <LatencyChart lang={lang} />
+          </div>
+        </div>
+        <div className="border-t border-white/25">
+          <dl className="wrap grid gap-5 py-6 md:grid-cols-[1fr_1.4fr_1fr] md:gap-10">
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dt className="text-[0.95rem] text-soft">{f.label}</dt>
+                <dd className="font-semibold">{f.value}</dd>
+                {f.extra && <dd className="text-[0.95rem] text-soft">{f.extra}</dd>}
+              </div>
+            ))}
           </dl>
-        </section>
+        </div>
+      </section>
 
-        <TechStrip items={ticker} label={t.tickerLabel} />
-
-        {/* Selected work: finished projects first */}
-        <section id="work" aria-labelledby="work-title" className="pt-16 md:pt-24">
-          <div className="mb-10 flex flex-wrap items-baseline justify-between gap-4 md:mb-14">
-            <h2 id="work-title" className="text-lg font-medium text-muted">
-              {t.sections.work}
-            </h2>
-            <ArrowLink href={localePath(lang, "/projects")}>{t.allProjects}</ArrowLink>
-          </div>
-          {projects.map((p, i) => (
-            <ProjectFeature key={p.slug} project={p} index={i} total={projects.length} lang={lang} />
+      <section id="work" aria-labelledby="work-title" className="wrap py-16 md:py-24">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+          <h2 id="work-title" className="display h2">
+            {t.sections.work}
+          </h2>
+          <Link href={localePath(lang, "/projects")} className="link">
+            {t.allProjects}
+          </Link>
+        </div>
+        <div className="mt-10 space-y-20 md:mt-14 md:space-y-28">
+          {projects.map((p) => (
+            <ProjectFeature key={p.slug} project={p} lang={lang} />
           ))}
+        </div>
 
-          <div className="border-t border-line pt-10">
-            <h3 className="mb-6 text-lg font-medium text-muted">{t.sections.more}</h3>
-            <Reveal>
-              <ul className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
-                {additionalProjects.map((p) => (
-                  <li key={p.name.en} className="border-t border-line pt-4">
-                    <h4 className="text-lg font-medium leading-snug">{p.name[lang]}</h4>
-                    {p.note[lang] && <p className="mt-1 font-mono text-[0.75rem] text-accent">{p.note[lang]}</p>}
-                    <p className="mb-3 mt-2 text-[0.98rem] text-muted">{p.description[lang]}</p>
-                    <TechList items={p.stack} label={t.technologies} />
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </section>
+        <h3 className="display h3 mt-20 border-t-2 border-ink pt-8 md:mt-28">{t.sections.also}</h3>
+        <ul className="mt-6 grid gap-x-14 gap-y-8 md:grid-cols-2">
+          {additionalProjects.map((p) => (
+            <li key={p.name.en}>
+              <h4 className="text-lg font-semibold leading-snug">{p.name[lang]}</h4>
+              <p className="text-[0.95rem] font-semibold text-muted">{p.note[lang]}</p>
+              <p className="my-2 max-w-[32rem]">{p.description[lang]}</p>
+              <TechList items={p.stack} label={t.technologies} />
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        {/* Services: what the work above adds up to */}
-        <div className="mt-16 md:mt-24" />
-        <Section id="services" title={t.sections.services}>
-          <ul>
+      <section id="services" aria-labelledby="services-title" className="bg-mist py-16 md:py-24">
+        <div className="wrap">
+          <h2 id="services-title" className="display h2">
+            {t.sections.services}
+          </h2>
+          <ul className="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
             {services.map((s) => (
-              <li key={s.title.en} className="grid gap-3 border-t border-line py-6 first:border-t-0 first:pt-0 md:grid-cols-[1fr_1.3fr_auto] md:items-baseline md:gap-8">
-                <h3 className="text-xl font-medium leading-snug">{s.title[lang]}</h3>
-                <p className="text-muted">{s.text[lang]}</p>
-                <Link
-                  href={localePath(lang, s.slug ? `/work/${s.slug}` : "/projects")}
-                  className="w-fit whitespace-nowrap border-b border-ink text-[0.95rem] font-medium hover:border-accent hover:text-accent focus-visible:border-accent"
-                >
-                  {t.seeExample}
+              <li key={s.title.en} className="border-t-2 border-ink pt-5">
+                <h3 className="display h3">{s.title[lang]}</h3>
+                <p className="mt-3 max-w-[32rem]">{s.text[lang]}</p>
+                <Link href={localePath(lang, `/work/${s.slug}`)} className="link mt-2">
+                  {t.example}: {getProject(s.slug)!.name[lang]}
                 </Link>
               </li>
             ))}
           </ul>
-        </Section>
+        </div>
+      </section>
 
-        {/* Process */}
-        <Section id="process" title={t.sections.process}>
-          <Reveal>
-            <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-              {process.map((s, i) => (
-                <li key={s.title.en} className="border-t border-ink pt-4">
-                  <p className="font-mono text-[0.8rem] text-accent">{pad(i + 1)}</p>
-                  <h3 className="mt-2 text-lg font-medium leading-snug">{s.title[lang]}</h3>
-                  <p className="mt-2 text-[0.95rem] text-muted">{s.text[lang]}</p>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-          <dl className="mt-14">
-            <dt className="mb-4 text-lg font-medium text-muted">{t.sections.tools}</dt>
+      <section id="process" aria-labelledby="process-title" className="wrap grid gap-14 py-16 md:py-24 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <h2 id="process-title" className="display h2">
+            {t.sections.process}
+          </h2>
+          <ol className="mt-10 space-y-8">
+            {steps.map((s, i) => (
+              <li key={s.title.en} className="grid grid-cols-[2.75rem_1fr] gap-4">
+                <span aria-hidden="true" className="display flex size-11 items-center justify-center rounded-full bg-field text-[1.4rem] text-white">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-lg font-semibold leading-snug">{s.title[lang]}</h3>
+                  <p className="mt-1 max-w-[32rem]">{s.text[lang]}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="lg:col-span-5 lg:col-start-8">
+          <h3 className="display h3">{t.sections.tools}</h3>
+          <dl className="mt-6 space-y-5">
             {skills.map((s) => (
-              <div key={s.group.en} className="grid gap-1 border-t border-line py-4 md:grid-cols-9 md:gap-8">
-                <dd className="font-medium md:col-span-3">{s.group[lang]}</dd>
-                <dd className="text-[0.98rem] text-muted md:col-span-6">{s.items[lang]}</dd>
+              <div key={s.group.en}>
+                <dt className="font-semibold">{s.group[lang]}</dt>
+                <dd className="text-muted">{s.items[lang]}</dd>
               </div>
             ))}
           </dl>
-        </Section>
+        </div>
+      </section>
 
-        {/* About */}
-        <Section id="about" title={t.sections.about}>
-          <div className="max-w-[40rem] space-y-5 text-[1.08rem]">
+      <section id="about" aria-labelledby="about-title" className="wrap pb-16 md:pb-24">
+        <div className="grid gap-6 border-t-2 border-ink pt-10 lg:grid-cols-12">
+          <h2 id="about-title" className="display h2 lg:col-span-4">
+            {t.sections.about}
+          </h2>
+          <div className="max-w-[40rem] space-y-4 text-[1.15rem] lg:col-span-8">
             {site.about[lang].map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
-        </Section>
+        </div>
+      </section>
 
-        {/* Contact */}
-        <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-16 md:py-24">
-          <Reveal>
-            <h2
-              id="contact-title"
-              className="max-w-[20ch] text-[clamp(2rem,4.8vw,3.7rem)] font-medium leading-[1.08] tracking-[-0.03em]"
-            >
-              {t.cta.title}
-            </h2>
-            <p className="mt-6 max-w-[36rem] text-[1.15rem] text-muted">{t.cta.text}</p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <a href={telegramHref} target="_blank" rel="noopener noreferrer" className={solid}>
-                {t.telegramCta}
-              </a>
-              <span className="font-mono text-[0.95rem]">{telegramHandle}</span>
-            </div>
-          </Reveal>
-        </section>
-      </div>
+      <section id="contact" aria-labelledby="contact-title" className="on-field bg-field py-16 text-white md:py-24">
+        <div className="wrap">
+          <h2 id="contact-title" className="display h1 max-w-[18ch]">
+            {t.cta.title}
+          </h2>
+          <p className="mb-8 mt-4 max-w-[36rem] text-[1.15rem] text-soft">{t.cta.text}</p>
+          <ContactButtons lang={lang} tone="field" />
+          <p className="mt-5 flex flex-wrap items-center gap-x-5">
+            <span className="select-all break-all text-lg">{site.contact.email}</span>
+            <CopyEmail email={site.contact.email} labels={t} />
+          </p>
+        </div>
+      </section>
     </>
   );
 }

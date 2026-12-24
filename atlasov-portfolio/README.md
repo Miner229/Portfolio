@@ -1,4 +1,4 @@
-# Alexei Atlasov: portfolio website (EN / RU)
+# Timur Kuzhelev: portfolio website (EN / RU)
 
 A mostly static, bilingual portfolio built with Next.js (App Router), TypeScript and Tailwind CSS 4.
 No database and no backend. Pages are pre-rendered at build time.
@@ -15,10 +15,11 @@ npm install        # install dependencies
 npm run dev        # development server at http://localhost:3000
 npm run typecheck  # TypeScript check
 npm run build      # production build
+npm test           # checks the built site over localhost (run build first)
 npm run start      # serve the production build
 ```
 
-Fonts (Onest, JetBrains Mono) are fetched from Google Fonts during `npm run build` and then self-hosted, so the first build needs internet access. Both include Cyrillic.
+Fonts (Golos Text, Sofia Sans Condensed) are fetched from Google Fonts during `npm run build` and then self-hosted, so the first build needs internet access. Both include Cyrillic.
 
 ## Languages
 
@@ -27,59 +28,54 @@ Fonts (Onest, JetBrains Mono) are fetched from Google Fonts during `npm run buil
 | English (default) | `/`, `/projects`, `/work/operator-workspace` |
 | Russian | `/ru`, `/ru/projects`, `/ru/work/operator-workspace` |
 
-The language switch in the header links to the same page in the other language. Each language has its own root layout (`app/(en)` and `app/(ru)/ru`) with thin page files that render shared components, so no cookies or middleware are needed. Pages declare `hreflang` alternates for search engines.
+The language switch in the header links to the same page in the other language. Each language has its own root layout (`app/(en)` and `app/(ru)/ru`) with thin page files that render shared components, so no cookies or middleware are needed.
 
 ## Editing content
 
-All text lives in `data/`. Every visible string is written once per language with `l("English", "Русский")`.
+Text lives in `data/`. Every visible string is written once per language with `l("English", "Русский")`.
 
 | File | Content |
 | --- | --- |
-| `data/site.ts` | Name, headline, intro, About text, Telegram and other contacts, technology strip |
-| `data/services.ts` | The "What I build" list and the four process steps |
-| `data/ui.ts` | Interface labels: navigation, buttons, section titles, 404 text, footer |
-| `data/projects.ts` | The three case studies (outcome line, highlights, full case study) and the four smaller projects |
-| `data/skills.ts` | Tool groups. Obvious items (SQL, REST API, HTML, CSS, Git) are left out on purpose |
+| `data/site.ts` | Name, headline, intro, About text, location, contacts |
+| `data/services.ts` | "What I can take on" and the three "How we would work" steps |
+| `data/ui.ts` | Interface labels, availability and time difference, chart text, 404 text |
+| `data/projects.ts` | The three case studies (summary, diagram, case text) and the two smaller projects |
+| `data/skills.ts` | Tool groups |
 
-The site is project-first: there is no employment history and no employer or client names anywhere. Each project is described by what the system does. If you want to name a client, add it to the project's `name` in `data/projects.ts`.
+Two things live elsewhere:
 
-The Russian spelling of the name ("Алексей Атласов") is used in the Russian version. Change it in `data/site.ts` (titles), `components/RootDocument.tsx`, `components/Footer.tsx` and `components/pages/HomePage.tsx` if you prefer another spelling.
+- The response-time figures are drawn by `components/LatencyChart.tsx` (constants at the top). If they change, also update `data/projects.ts` and the link-preview images.
+- `public/og-en.png` and `public/og-ru.png` are static 1200×630 images. Replace them if the name, role or figures change.
 
 ## Contacts
 
-Telegram (`@Osyaass`) is configured in `data/site.ts` under `contact.telegram`. It appears in the navigation, the introduction, the contact section and the footer, and links to `https://t.me/Osyaass`.
-Optional `email`, `linkedin` and `github` values appear in the footer when filled in. Empty values are never rendered. There is no contact form.
+Email is the main contact and Telegram the second (`contact` in `data/site.ts`). Optional `linkedin` and `github` values appear in the footer when filled in. Empty values are never rendered. There is no contact form.
+
+## Diagrams and screenshots
+
+Each project has a `diagram`: rows of boxes, top to bottom. `own: true` marks what I built or worked on; `own: false` marks a system it connects to. To add a real screenshot under a diagram, put the image in `public/` and add to the project:
+
+```ts
+screenshot: { src: "/screens/name.png", alt: l("Describe the screen", "Опишите экран"), width: 1600, height: 1000 },
+```
+
+Check that you have the client's permission first.
 
 ## Download CV
 
 Add either or both files to `public/`:
 
 ```
-public/Alexei-Atlasov-CV.pdf       # English
-public/Alexei-Atlasov-CV-ru.pdf    # Russian (the English file is used if this one is missing)
+public/Timur-Kuzhelev-CV.pdf       # English
+public/Timur-Kuzhelev-CV-ru.pdf    # Russian (the English file is used if this one is missing)
 ```
 
-The Download CV link appears in the footer automatically when a file exists (the site is aimed at clients, so there is no CV button in the header or introduction). Rebuild after adding it. Only add a CV that carries the name Alexei Atlasov.
+The link appears in the footer when a file exists. Rebuild after adding it. A CV published here is public, so leave out your home address and phone number unless you want them online.
 
-## Screenshots
+## Site address
 
-The case studies show interface illustrations labelled "Illustrative interface" with fictional data. To use a real screenshot, put the image in `public/` and add this to the project in `data/projects.ts`:
+Canonical links, the sitemap and link previews use `NEXT_PUBLIC_SITE_URL` if set, otherwise Vercel's production domain, otherwise `https://portfolio-me-2f53.vercel.app`.
 
-```ts
-screenshot: { src: "/screens/mtt.png", alt: l("Describe the screen", "Опишите экран"), width: 1600, height: 1000 },
-```
+## Motion
 
-Check that you have the client's permission first.
-
-## Site URL
-
-```bash
-NEXT_PUBLIC_SITE_URL=https://your-domain.example npm run build
-```
-
-## Layout and motion notes
-
-- A fixed dot index on the right (wide screens only) follows the scroll position on the home page. Labels appear on hover and focus.
-- The technology strip under the introduction is the only element that moves continuously. It pauses on hover and focus and becomes a static wrapped list with `prefers-reduced-motion`. To remove it, delete `<TechStrip ... />` in `components/pages/HomePage.tsx`.
-- Without JavaScript, all content stays visible. The hidden starting state of scroll reveals only applies after a script adds the `js` class to `<html>`.
-- With `prefers-reduced-motion: reduce`, all movement is removed.
+The only animation is the "after" bar in the response-time chart, which moves from the old timing to the new one. `prefers-reduced-motion` turns it off. Without JavaScript all content stays visible.

@@ -1,64 +1,62 @@
 import { l } from "./i18n";
 
+/** What a client can hire me for. `slug` is the project that shows it. */
 export const services = [
   {
-    title: l("Customer portals and accounts", "Клиентские порталы и личные кабинеты"),
+    title: l("Web applications", "Веб-приложения"),
     text: l(
-      "Self-service accounts where customers manage their access, subscriptions and settings.",
-      "Личные кабинеты, где клиенты сами управляют доступом, подписками и настройками.",
+      "Customer accounts, portals and internal tools, from the database to the screens people use.",
+      "Личные кабинеты, порталы и внутренние инструменты: от базы данных до экранов, с которыми работают люди.",
     ),
     slug: "customer-accounts-crm",
   },
   {
-    title: l("CRM and system integrations", "CRM и интеграции систем"),
+    title: l("Business automation", "Автоматизация бизнеса"),
     text: l(
-      "Connecting a CRM with billing, payment, telephony, messaging and document systems, with retries and error handling built in.",
-      "Связка CRM с биллингом, платежами, телефонией, мессенджерами и документооборотом: с повторами запросов и обработкой ошибок.",
-    ),
-    slug: "operator-workspace",
-  },
-  {
-    title: l("Internal tools and approval workflows", "Внутренние инструменты и согласование"),
-    text: l(
-      "Role-based applications for requests, approvals and internal notes.",
-      "Приложения с ролями для заявок, согласования и внутренних заметок.",
+      "Requests, approvals and status tracking, with separate access for each role.",
+      "Заявки, согласование и отслеживание статусов, с отдельным доступом для каждой роли.",
     ),
     slug: "bonus-approval-system",
   },
   {
-    title: l("Operator workspaces and live results", "Рабочие места операторов и живые результаты"),
+    title: l("API integrations", "Интеграции по API"),
     text: l(
-      "Interfaces that bring several channels or live data into one screen.",
-      "Интерфейсы, которые собирают несколько каналов или данные в реальном времени на одном экране.",
+      "Connecting a CRM with billing, payment, telephony, messaging and document systems, with retries and error handling for when one of them fails.",
+      "Связка CRM с биллингом, платежами, телефонией, мессенджерами и документооборотом, с повторами запросов и обработкой ошибок на случай сбоя.",
     ),
-    slug: "",
+    slug: "operator-workspace",
+  },
+  {
+    title: l("Backend and performance", "Бэкенд и производительность"),
+    text: l(
+      "APIs and data structures in ASP.NET Core, Python or Node.js, and PostgreSQL tuning for slow endpoints.",
+      "API и структуры данных на ASP.NET Core, Python или Node.js, оптимизация PostgreSQL под медленными эндпоинтами.",
+    ),
+    slug: "operator-workspace",
   },
 ];
 
-export const process = [
+/** How a new project starts and runs. A real sequence, so it is numbered. */
+export const steps = [
   {
-    title: l("API and database design", "Проектирование API и базы данных"),
-    text: l("Design the API and the data structures before building features.", "Сначала проектирую API и структуры данных, потом делаю функциональность."),
-  },
-  {
-    title: l("Backend and interface", "Бэкенд и интерфейс"),
+    title: l("Send a short description", "Пришлите короткое описание"),
     text: l(
-      "Build the server side and the screens people use, with validation on both sides.",
-      "Делаю серверную часть и экраны, с которыми работают люди, с валидацией на клиенте и сервере.",
+      "What the system should do, who will use it and what it needs to connect to. A few sentences are enough.",
+      "Что должна делать система, кто будет ей пользоваться и с чем её нужно связать. Достаточно нескольких предложений.",
     ),
   },
   {
-    title: l("Testing", "Тестирование"),
+    title: l("Agree the plan", "Согласуем план"),
     text: l(
-      "Unit, integration and regression tests, plus load testing when needed.",
-      "Модульные, интеграционные и регрессионные тесты, при необходимости нагрузочное тестирование.",
+      "I reply with questions and a proposed plan. We agree scope, price and milestones in writing before I start.",
+      "Я отвечаю вопросами и предлагаю план. Объём, цену и этапы фиксируем письменно до начала работы.",
     ),
   },
   {
-    title: l("Deployment", "Развёртывание"),
+    title: l("Build, test and release", "Разработка, тесты и запуск"),
     text: l(
-      "Release to your server or a VPS, with CI/CD and monitoring where the project needs it.",
-      "Выкладываю на ваш сервер или VPS, при необходимости с CI/CD и мониторингом.",
+      "Unit, integration and regression tests, with load testing when needed. Then release to your server or a VPS, with CI/CD and monitoring where the project needs it.",
+      "Модульные, интеграционные и регрессионные тесты, при необходимости нагрузочные. Затем выкладка на ваш сервер или VPS, при необходимости с CI/CD и мониторингом.",
     ),
   },
 ];

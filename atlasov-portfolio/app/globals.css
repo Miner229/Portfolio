@@ -1,70 +1,87 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f5f1ea;
-  --color-panel: #fbf9f5;
-  --color-ink: #1a1916;
-  --color-muted: #5d584f;
-  --color-line: #d9d2c6;
-  --color-accent: #35557f;
+  --color-paper: #ffffff;
+  --color-mist: #eef1f9;
+  --color-ink: #141b30;
+  --color-muted: #4b556d;
+  --color-line: #c9d0e3;
+  --color-field: #1c33bd;
+  --color-deep: #12238a;
+  --color-soft: #d5dbff; /* secondary text on the blue field */
+  --color-signal: #ffcb3d;
 }
 
 @theme inline {
-  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jbmono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-sans: var(--font-golos), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sofia), "Arial Narrow", ui-sans-serif, sans-serif;
 }
 
 html {
-  scroll-padding-top: 5rem; /* sticky navigation is 4rem tall */
+  scroll-padding-top: 5rem; /* sticky header is 4rem tall */
   -webkit-text-size-adjust: 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
 body {
-  background: #f5f1ea;
-  color: #1a1916;
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
-  line-height: 1.65;
-  overflow-x: clip;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
 }
-:focus-visible {
-  outline: 2px solid #35557f;
-  outline-offset: 3px;
-}
-::selection { background: #c9d6e6; }
+::selection { background: var(--color-signal); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-field); outline-offset: 3px; }
+.on-field :focus-visible { outline-color: var(--color-signal); }
 
-/* Introduction: fade in and move up ~11px over 450ms. Never depends on JavaScript. */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(11px); }
-  to { opacity: 1; transform: none; }
-}
-.hero-in { animation: rise 450ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@layer components {
+  .wrap { width: 100%; max-width: 75rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 640px) { .wrap { padding-inline: 2rem; } }
 
-/* Project sections: hidden state only applies once JavaScript has confirmed it is running. */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 350ms ease-out, transform 350ms ease-out;
-}
-.js .reveal.is-visible { opacity: 1; transform: none; }
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  .h1 { font-size: clamp(2.35rem, 6vw, 4.5rem); }
+  .h2 { font-size: clamp(2.2rem, 4.2vw, 3.25rem); }
+  .h3 { font-size: clamp(1.65rem, 2.4vw, 2rem); }
 
-/* Technology strip: slow, text only, pauses on hover and focus. */
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 3rem;
+    padding: 0.625rem 1.375rem; border: 2px solid transparent; border-radius: 6px;
+    font-weight: 600; line-height: 1.25; text-align: center; cursor: pointer;
+    transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+  }
+  .btn-signal { background: var(--color-signal); color: var(--color-ink); }
+  .btn-signal:hover { background: #ffdb78; }
+  .btn-solid { background: var(--color-field); color: #fff; }
+  .btn-solid:hover { background: var(--color-deep); }
+  .btn-line { border-color: currentColor; }
+  .btn-line:hover { background: rgb(255 255 255 / 0.12); }
+  .btn-small { min-height: 2.75rem; padding: 0.375rem 1rem; font-size: 0.95rem; }
+
+  .link {
+    display: inline-block; padding-block: 0.375rem; font-weight: 600; color: var(--color-field);
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
+  }
+  .link:hover { color: var(--color-deep); text-decoration-thickness: 3px; }
+  .on-field .link { color: #fff; }
 }
-.ticker-track { display: flex; width: max-content; animation: ticker 50s linear infinite; }
-.ticker:hover .ticker-track,
-.ticker:focus-within .ticker-track { animation-play-state: paused; }
+
+/* The one authored motion: the "after" range travels from the old timing to the new one.
+   500-700 ms is 2.857 times as wide as 150-220 ms and starts five of its widths further right. */
+@keyframes speed-up {
+  from { transform: translateX(500%) scaleX(2.857); }
+}
+.range-after { transform-origin: left; animation: speed-up 900ms cubic-bezier(0.16, 1, 0.3, 1) 350ms both; }
+
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: rgb(255 203 61 / 0.35); }
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track { width: auto; flex-wrap: wrap; row-gap: 0.5rem; }
-  .ticker-dup { display: none; }
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-  .js .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

@@ -1,69 +1,60 @@
 import Link from "next/link";
-import ArrowLink from "@/components/ArrowLink";
-import Reveal from "@/components/Reveal";
+import ContactButtons from "@/components/ContactButtons";
 import TechList from "@/components/TechList";
 import { localePath, type Lang } from "@/data/i18n";
 import { additionalProjects, projects } from "@/data/projects";
 import { ui } from "@/data/ui";
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 export default function ProjectsPage({ lang }: { lang: Lang }) {
   const t = ui[lang];
   return (
-    <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-8">
-      <header className="pb-12 pt-12 md:pb-16 md:pt-20">
-        <h1 className="text-[clamp(2.4rem,6vw,4.4rem)] font-medium leading-[1.06] tracking-[-0.03em]">{t.projectsPage.title}</h1>
-        <p className="mt-6 max-w-[34rem] text-[1.2rem] text-muted">{t.projectsPage.intro}</p>
+    <div className="wrap">
+      <header className="pb-10 pt-10 md:pb-14 md:pt-16">
+        <h1 className="display h1">{t.projectsPage.title}</h1>
+        <p className="mt-4 max-w-[34rem] text-[1.2rem] text-muted">{t.projectsPage.intro}</p>
       </header>
 
-      <section aria-labelledby="cases-title" className="border-t border-line pt-10">
-        <h2 id="cases-title" className="mb-8 text-lg font-medium text-muted">
-          {t.projectsPage.selected}
+      <section aria-labelledby="cases-title">
+        <h2 id="cases-title" className="sr-only">
+          {t.projectsPage.cases}
         </h2>
-        <ol>
-          {projects.map((p, i) => (
-            <li key={p.slug} className="group/row border-t border-line py-9 first:border-t-0 first:pt-0">
-              <Reveal className="grid gap-5 md:grid-cols-12 md:gap-10">
-                <p className="font-mono text-[0.85rem] text-accent md:col-span-1 md:pt-2">
-                  {pad(i + 1)} / {pad(projects.length)}
-                </p>
-                <div className="md:col-span-7">
-                  <p className="mb-2 font-mono text-[0.78rem] text-muted">{p.badge[lang]}</p>
-                  <h3 className="text-[1.6rem] font-medium leading-tight tracking-tight">
-                    <Link href={localePath(lang, `/work/${p.slug}`)} className="hover:text-accent focus-visible:text-accent">
-                      {p.name[lang]}
-                    </Link>
-                  </h3>
-                  <p className="mt-3 max-w-[34rem] text-muted">{p.purpose[lang]}</p>
-                  <p className="mt-3 max-w-[34rem] font-medium">{p.result[lang]}</p>
-                </div>
-                <div className="flex flex-col items-start gap-5 md:col-span-4">
-                  <TechList items={p.stack} label={t.technologies} />
-                  <ArrowLink href={localePath(lang, `/work/${p.slug}`)}>{t.readCase}</ArrowLink>
-                </div>
-              </Reveal>
+        <ul>
+          {projects.map((p) => (
+            <li key={p.slug} className="grid gap-4 border-t-2 border-ink py-8 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-5">
+                <h3 className="display h3">{p.name[lang]}</h3>
+                <p className="mt-2 font-semibold text-muted">{p.badge[lang]}</p>
+              </div>
+              <div className="lg:col-span-7">
+                <p className="max-w-[38rem]">{p.purpose[lang]}</p>
+                <p className="my-3 max-w-[38rem] text-[1.15rem] font-semibold leading-snug text-field">{p.result[lang]}</p>
+                <TechList items={p.stack} label={t.technologies} />
+                <Link href={localePath(lang, `/work/${p.slug}`)} className="link mt-3">
+                  {t.readCase}
+                  <span className="sr-only">: {p.name[lang]}</span>
+                </Link>
+              </div>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
 
-      <section aria-labelledby="more-title" className="mt-14 border-t border-line pt-10">
-        <h2 id="more-title" className="mb-8 text-lg font-medium text-muted">
+      <section aria-labelledby="more-title" className="border-t-2 border-ink pb-16 pt-10">
+        <h2 id="more-title" className="display h2">
           {t.projectsPage.more}
         </h2>
-        <Reveal>
-          <ul className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
-            {additionalProjects.map((p) => (
-              <li key={p.name.en} className="border-t border-line pt-4">
-                <h3 className="text-lg font-medium leading-snug">{p.name[lang]}</h3>
-                {p.note[lang] && <p className="mt-1 font-mono text-[0.75rem] text-accent">{p.note[lang]}</p>}
-                <p className="mb-3 mt-2 text-[0.98rem] text-muted">{p.description[lang]}</p>
-                <TechList items={p.stack} label={t.technologies} />
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        <ul className="mt-8 grid gap-x-14 gap-y-8 md:grid-cols-2">
+          {additionalProjects.map((p) => (
+            <li key={p.name.en}>
+              <h3 className="text-lg font-semibold leading-snug">{p.name[lang]}</h3>
+              <p className="text-[0.95rem] font-semibold text-muted">{p.note[lang]}</p>
+              <p className="my-2 max-w-[32rem]">{p.description[lang]}</p>
+              <TechList items={p.stack} label={t.technologies} />
+            </li>
+          ))}
+        </ul>
+        <p className="mb-12 mt-8 max-w-[40rem] text-muted">{t.projectsPage.smaller}</p>
+        <ContactButtons lang={lang} tone="paper" />
       </section>
     </div>
   );

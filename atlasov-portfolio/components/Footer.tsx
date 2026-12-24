@@ -10,21 +10,22 @@ export default function Footer({ lang }: { lang: Lang }) {
   const links = [
     { href: localePath(lang, "/projects"), label: t.nav.projects },
     { href: localePath(lang, "/", "services"), label: t.nav.services },
+    { href: localePath(lang, "/", "process"), label: t.nav.process },
     { href: localePath(lang, "/", "about"), label: t.nav.about },
     { href: localePath(lang, "/", "contact"), label: t.nav.contact },
   ];
-  const linkClass = "hover:text-accent focus-visible:text-accent";
+  const linkClass = "inline-block py-1.5 underline-offset-4 hover:underline";
   return (
-    <footer className="mt-8 border-t border-line">
-      <div className="mx-auto grid max-w-[1160px] gap-10 px-5 py-12 sm:px-8 md:grid-cols-12">
-        <div className="md:col-span-6">
-          <p className="text-lg font-medium">{site.name}</p>
-          <p className="mt-1 text-muted">{site.role[lang]}</p>
-          <p className="mt-4 max-w-[28rem] text-[0.95rem] text-muted">{t.footer.tagline}</p>
+    <footer className="on-field bg-deep text-white">
+      <div className="wrap grid gap-8 py-12 md:grid-cols-12 md:gap-10">
+        <div className="md:col-span-5">
+          <p translate="no" className="display text-[1.8rem]">{site.name[lang]}</p>
+          <p className="mt-1 font-semibold">{site.role[lang]}</p>
+          <p className="mt-3 max-w-[26rem] text-soft">{t.footer.tagline}</p>
         </div>
         <nav aria-label={t.footerNav} className="md:col-span-3">
-          <p className="mb-3 font-mono text-[0.78rem] text-muted">{t.footer.navigation}</p>
-          <ul className="space-y-2 text-[0.95rem]">
+          <p className="mb-2 font-semibold">{t.footer.navigation}</p>
+          <ul className="grid grid-cols-2 text-soft md:grid-cols-1">
             {links.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={linkClass}>
@@ -34,12 +35,16 @@ export default function Footer({ lang }: { lang: Lang }) {
             ))}
           </ul>
         </nav>
-        <div className="md:col-span-3">
-          <p className="mb-3 font-mono text-[0.78rem] text-muted">{t.footer.contact}</p>
-          <ul className="space-y-2 text-[0.95rem]">
-            {contactLinks().map((c) => (
+        <div className="md:col-span-4">
+          <p className="mb-2 font-semibold">{t.footer.contact}</p>
+          <ul className="text-soft">
+            {contactLinks(lang).map((c) => (
               <li key={c.key}>
-                <a href={c.href} {...(c.key !== "email" ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={linkClass}>
+                <a
+                  href={c.href}
+                  {...(c.key !== "email" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className={`${linkClass} break-all`}
+                >
                   {c.label}
                 </a>
               </li>
@@ -51,13 +56,11 @@ export default function Footer({ lang }: { lang: Lang }) {
                 </a>
               </li>
             )}
-            <li className="text-muted">{t.hero.locationValue}</li>
+            <li className="py-1.5">{site.location[lang]}</li>
           </ul>
         </div>
-      </div>
-      <div className="border-t border-line">
-        <p className="mx-auto max-w-[1160px] px-5 py-5 font-mono text-[0.78rem] text-muted sm:px-8">
-          © {new Date().getFullYear()} {lang === "ru" ? "Алексей Атласов" : site.name}
+        <p className="text-[0.875rem] text-soft md:col-span-12">
+          © {new Date().getFullYear()} {site.name[lang]}
         </p>
       </div>
     </footer>
