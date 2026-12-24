@@ -1,11 +1,10 @@
 import { l } from "./i18n";
 
-/** Public address. A configured domain wins, then Vercel’s production domain. */
-const url =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://portfolio-me-2f53.vercel.app");
+/**
+ * The address clients are given. Set NEXT_PUBLIC_SITE_URL when moving to another domain.
+ * Vercel's own "production URL" variable is not used: on this project it names a different alias.
+ */
+const url = process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-me-2f53.vercel.app";
 
 export const site = {
   url: url.replace(/\/$/, ""),

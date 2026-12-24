@@ -74,7 +74,7 @@ The link appears in the footer when a file exists. Rebuild after adding it. A CV
 
 ## Site address
 
-Canonical links, the sitemap and link previews use `NEXT_PUBLIC_SITE_URL` if set, otherwise Vercel's production domain, otherwise `https://portfolio-me-2f53.vercel.app`.
+Canonical links, the sitemap and link previews use `NEXT_PUBLIC_SITE_URL` if set, otherwise `https://portfolio-me-2f53.vercel.app`.
 
 ## Motion
 
